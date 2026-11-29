@@ -1,1 +1,41 @@
 
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista zakupów</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Moja lista zakupów</h1>
+
+        <form id="formularz">
+            <input type="text" id="produkt" placeholder="Nazwa produktu">
+            <input type="number" id="ilosc" placeholder="Ilość">
+            <button type="submit">Dodaj</button>
+        </form>
+
+        <div id="bledy"></div>
+
+        <ul id="lista">
+            <li>Lista jest pusta</li>
+        </ul>
+
+        <p id="licznik">Do kupienia: 0, kupione: 0</p>
+
+        <button id="usunKupione">Usuń kupione</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(function() {
+
+        });
+    </script>
+
+</body>
+</html>
