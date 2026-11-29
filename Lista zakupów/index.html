@@ -32,9 +32,38 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <script>
-        $(function() {
+        
+$(function() {
 
-        });
+    $("#formularz").submit(function(e) {
+
+        e.preventDefault();
+
+        let nazwaProduktu = $("#produkt").val();
+        let iloscProduktu = $("#ilosc").val();
+
+        if ($("#lista").text() == "Lista jest pusta") {
+            $("#lista").empty();
+        }
+
+        $("#lista").append("<li>" + nazwaProduktu + ": " + iloscProduktu + " sztuki</li>");
+
+        $("#produkt").val("");
+        $("#ilosc").val("");
+
+    });
+
+    $("#produkt, #ilosc").keydown(function(e) {
+
+        if (e.key == "Enter") {
+            e.preventDefault();
+            $("#formularz").submit();
+        }
+
+    });
+
+});
+
     </script>
 
 </body>
