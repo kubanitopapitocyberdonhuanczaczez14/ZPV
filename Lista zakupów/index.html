@@ -42,7 +42,19 @@ $(function() {
         let nazwaProduktu = $("#produkt").val();
         let iloscProduktu = $("#ilosc").val();
 
-        if ($("#lista").text() == "Lista jest pusta") {
+        $("#bledy").text("");
+
+        if (nazwaProduktu.trim() == "") {
+            $("#bledy").text("Podaj nazwę produktu!");
+            return;
+        }
+
+        if (iloscProduktu <= 0 || isNaN(iloscProduktu)) {
+            $("#bledy").text("Ilość musi być liczbą większą od 0!");
+            return;
+        }
+
+        if ($("#lista").text().trim() == "Lista jest pusta") {
             $("#lista").empty();
         }
 
