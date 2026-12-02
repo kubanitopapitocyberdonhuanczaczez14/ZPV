@@ -58,7 +58,7 @@ $(function() {
             $("#lista").empty();
         }
 
-        $("#lista").append("<li>" + nazwaProduktu + ": " + iloscProduktu + " szt.</li>");
+        $("#lista").append("<li>" + nazwaProduktu + " - " + iloscProduktu + " szt. <button class='usun'>Usuń</button></li>");
 
         $("#produkt").val("");
         $("#ilosc").val("");
@@ -71,6 +71,10 @@ $(function() {
             e.preventDefault();
             $("#formularz").submit();
         }
+
+    });
+    $("#lista").on("click", ".usun", function() {
+        $(this).parent().remove();
 
     });
 
