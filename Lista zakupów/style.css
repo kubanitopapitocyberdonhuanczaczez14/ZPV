@@ -68,3 +68,7 @@ button:hover {
     background-color: red;
     color: white;
 }
+.kupiony {
+    text-decoration: line-through;
+    color: gray;
+}

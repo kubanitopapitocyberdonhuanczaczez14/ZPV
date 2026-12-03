@@ -58,7 +58,11 @@ $(function() {
             $("#lista").empty();
         }
 
-        $("#lista").append("<li>" + nazwaProduktu + " - " + iloscProduktu + " szt. <button class='usun'>Usuń</button></li>");
+        $("#lista").append("<li><span class='nazwaProduktu'>" + nazwaProduktu + "-" + iloscProduktu + " szt.</span> <button class='usun'>Usuń</button></li>");
+
+        $(".nazwaProduktu").click(function() {
+             $(this).toggleClass("kupiony");
+    });
 
         $("#produkt").val("");
         $("#ilosc").val("");
