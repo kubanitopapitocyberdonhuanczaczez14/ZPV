@@ -34,6 +34,12 @@
     <script>
         
 $(function() {
+    function aktualizujLicznik() {
+    let kupione = $(".kupiony").length;
+    let doKupienia = $("#lista li").length - kupione;
+
+    $("#licznik").text("Do kupienia: " + doKupienia + ", kupione: " + kupione);
+}
 
     $("#formularz").submit(function(e) {
 
@@ -59,9 +65,11 @@ $(function() {
         }
 
         $("#lista").append("<li><span class='nazwaProduktu'>" + nazwaProduktu + "-" + iloscProduktu + " szt.</span> <button class='usun'>Usuń</button></li>");
+        aktualizujLicznik();
 
         $(".nazwaProduktu").click(function() {
              $(this).toggleClass("kupiony");
+             aktualizujLicznik();
     });
 
         $("#produkt").val("");
@@ -78,11 +86,13 @@ $(function() {
 
     });
     $("#lista").on("click", ".usun", function() {
-        $(this).parent().remove();
-
-    });
-
+    $(this).closest("li").remove();
+    aktualizujLicznik();
 });
+
+}
+
+);
 
     </script>
 
