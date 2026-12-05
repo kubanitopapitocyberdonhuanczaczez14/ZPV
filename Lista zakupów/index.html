@@ -90,9 +90,12 @@ $(function() {
     aktualizujLicznik();
 });
 
-}
+    $("#usunKupione").click(function() {
+        $(".kupiony").closest("li").remove();
+        aktualizujLicznik();
+});
 
-);
+});
 
     </script>
 
