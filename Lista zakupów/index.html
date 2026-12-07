@@ -35,10 +35,21 @@
         
 $(function() {
     function aktualizujLicznik() {
-    let kupione = $(".kupiony").length;
-    let doKupienia = $("#lista li").length - kupione;
+        let kupione = $(".kupiony").length;
+        let doKupienia = $("#lista li").length - kupione;
+
+
+    if ($("#lista").text().trim() == "Lista jest pusta") {
+        doKupienia = 0;
+    }
 
     $("#licznik").text("Do kupienia: " + doKupienia + ", kupione: " + kupione);
+}
+
+    function sprawdzListe() {
+        if ($("#lista .nazwaProduktu").length == 0) {
+            $("#lista").html("<li>Lista jest pusta</li>");
+    }
 }
 
     $("#formularz").submit(function(e) {
@@ -64,13 +75,8 @@ $(function() {
             $("#lista").empty();
         }
 
-        $("#lista").append("<li><span class='nazwaProduktu'>" + nazwaProduktu + "-" + iloscProduktu + " szt.</span> <button class='usun'>Usuń</button></li>");
+        $("#lista").append("<li><span class='nazwaProduktu'>" + nazwaProduktu + " - " + iloscProduktu + " szt.</span> <button class='usun'>Usuń</button></li>");
         aktualizujLicznik();
-
-        $(".nazwaProduktu").click(function() {
-             $(this).toggleClass("kupiony");
-             aktualizujLicznik();
-    });
 
         $("#produkt").val("");
         $("#ilosc").val("");
@@ -85,13 +91,21 @@ $(function() {
         }
 
     });
+    $("#lista").on("click", ".nazwaProduktu", function() {
+        $(this).toggleClass("kupiony");
+        aktualizujLicznik();
+});
+
+
     $("#lista").on("click", ".usun", function() {
-    $(this).closest("li").remove();
-    aktualizujLicznik();
+        $(this).closest("li").remove();
+        sprawdzListe();
+        aktualizujLicznik();
 });
 
     $("#usunKupione").click(function() {
         $(".kupiony").closest("li").remove();
+        sprawdzListe();
         aktualizujLicznik();
 });
 
